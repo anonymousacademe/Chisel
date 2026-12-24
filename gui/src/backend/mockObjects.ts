@@ -35,7 +35,7 @@ export function resetMockObjects() { items = seed(); jobs = new Map(); jobSeq = 
 const number = (o: MockObject) => `${o.kind === "eq" ? "Equation (" : NAMES[o.kind] + " "}${items.filter((x) => x.kind === o.kind).indexOf(o) + 1}${o.kind === "eq" ? ")" : ""}`;
 const row = (o: MockObject): ObjectRow => ({
   kind: o.kind, label: o.label, id: o.id, path: o.path, caption: o.caption, source: o.source, file: o.file, width: o.width, alt: o.alt, status: o.status,
-  number: { seq: items.filter((x) => x.kind === o.kind).indexOf(o) + 1, display: number(o) },
+  number: { seq: items.filter((x) => x.kind === o.kind).indexOf(o) + 1, display: String(items.filter((x) => x.kind === o.kind).indexOf(o) + 1) },
 });
 const find = (id: unknown) => items.find((o) => o.id === String(id));
 const err = (error: string) => ({ ok: false, error });

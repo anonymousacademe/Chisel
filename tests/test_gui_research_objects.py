@@ -1,6 +1,7 @@
 """Research bridge: figures, tables, equations (gui/research_objects_api.py). No network, no real scripts but a tiny one."""
 
 import base64
+import os
 import sys
 import threading
 import time
@@ -127,6 +128,21 @@ def test_save_table_and_conflict(rapi):
     assert stale["ok"] is False and stale["conflict"] is True
     assert path.read_text(encoding="utf-8") == text          # untouched
     assert api.save_table(tid, [["a", "b"]], ["bogus", "default"], r["mtime"])["ok"] is False
+
+
+def test_save_table_conflict_when_the_clock_did_not_move(rapi):
+    """Two writes in one tick of the file system clock share a timestamp; the stale save must still be refused."""
+    api, project = rapi
+    tid, path = make_table(project)
+    t = api.read_table(tid)
+    stamp = path.stat().st_mtime_ns
+    assert api.save_table(tid, [["a", "b"], ["1", "9"]], ["left", "right"], t["mtime"])["ok"]
+    os.utime(path, ns=(stamp, stamp))
+    text = path.read_text(encoding="utf-8")
+    stale = api.save_table(tid, [["a", "b"]], ["default", "default"], t["mtime"])
+    assert stale["ok"] is False and stale["conflict"] is True
+    assert path.read_text(encoding="utf-8") == text
+    assert api.save_table(tid, [["a", "b"]], ["default", "default"], stale["mtime"])["ok"]
 
 
 def test_insert_figure_sniff_and_cap(rapi):

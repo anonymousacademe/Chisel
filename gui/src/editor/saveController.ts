@@ -16,7 +16,7 @@ export interface SaveResult {
 export interface SaveDeps {
   save(id: string, text: string, baseMtime: string | null, force: boolean): Promise<SaveResult>;
   onState(state: SaveState): void;
-  onSaved?(result: SaveResult): void;
+  onSaved?(result: SaveResult, text: string): void;
   onError?(message: string): void;
   delayMs?: number;
   setTimer?: (fn: () => void, ms: number) => unknown;
@@ -121,7 +121,7 @@ export class SaveController {
         if (result.mtime) this.mtime = result.mtime;
         if (this.text === text) { this.dirty = false; this.set("saved"); }
         else this.set("dirty"); // edited while saving: loop saves again
-        this.deps.onSaved?.(result);
+        this.deps.onSaved?.(result, text);
       }
     })().finally(() => { this.inflight = null; });
     await this.inflight;

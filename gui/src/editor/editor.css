@@ -146,3 +146,12 @@
 .lw-cm .lw-objref--resolved { color: var(--lw-accent-text); }
 .lw-cm .lw-objref--unresolved { color: var(--lw-warning); }
 .lw-cm .lw-objref--shown.lw-objref--resolved { border-bottom: none; }
+
+/* the completion list (citations, script cues): CodeMirror's own look is a light system list.
+   It is mounted on <body> (tooltips parent in cm.ts), so nothing here may be scoped to .lw-cm */
+body .cm-tooltip.cm-tooltip-autocomplete, body .cm-tooltip.cm-completionInfo { background: var(--lw-bg-raised); border: 1px solid var(--lw-border-strong); border-radius: var(--lw-radius-sm); color: var(--lw-text); }
+body .cm-tooltip.cm-tooltip-autocomplete.cm-tooltip > ul { font-family: var(--lw-font-ui); font-size: 12px; }
+body .cm-tooltip.cm-tooltip-autocomplete.cm-tooltip > ul > li { padding: 4px 8px; line-height: 1.5; }
+body .cm-tooltip.cm-tooltip-autocomplete.cm-tooltip > ul > li[aria-selected] { background: var(--lw-accent-muted); color: var(--lw-text-strong); }
+body .cm-tooltip .cm-completionDetail { color: var(--lw-text-muted); font-style: normal; }
+body .cm-tooltip.cm-completionInfo { font-family: var(--lw-font-ui); font-size: 12px; padding: 4px 8px; }

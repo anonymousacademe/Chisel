@@ -38,7 +38,7 @@ not only what breaks. Use the project menu: the three dots (More) in the title b
 - [ ] Select a sentence, right-click, Insert table: your sentence must NOT be replaced (the placement goes on its own line below).
 - [ ] Table: grid editor (add row and column, alignment, paste from Excel), insert; it shows as a table with "Table 1".
 - [ ] Equation: type LaTeX, see the preview; try bad LaTeX (no crash); try "Suggest LaTeX with AI" (Stop works, you must click Use this).
-- [ ] Type `[[fig:your-label]]` in a sentence: it shows "Fig. 1"; click it: the object card opens.
+- [ ] Type `[[fig:your-label]]` in a sentence: it shows "Fig. 1"; click it: the raw text appears; Ctrl+click it: the object card opens.
 - [ ] Click a figure or table in the text: the card opens (caption, alt, width, where used, Delete goes to Trash and warns).
 - [ ] Typing in a section with several figures stays smooth.
 - [ ] A generated figure (script): the card shows the script, the interpreter and a Trust button; nothing runs until you click.

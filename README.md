@@ -45,7 +45,7 @@ You choose when you create a project; the mode is fixed afterwards.
 |---|---|---|
 | **Story** | Novels and short fiction | Scenes and parts, characters, places and relationships, optional story time. |
 | **Script** | Screenplays, TV, stage and audio | A story whose scenes are Fountain: drawn as a screenplay, page estimate, Fountain and screenplay-PDF export, a dialogue-voice check. |
-| **Research** | Papers and proposals | Sections and sources, citations, a target journal, figures, tables and equations, a requirements check. |
+| **Research** (preview) | Papers and proposals | Sections and sources, citations, a target journal, figures, tables and equations, a requirements check. |
 
 ## Features
 

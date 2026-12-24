@@ -68,7 +68,7 @@ export function ObjectDialog({ id, notify, onClose, onChanged, pollMs }: {
   }
   if (!obj) return <Modal title="Object" onClose={requestClose}><p className="lw-faint">Loading…</p></Modal>;
 
-  const name = obj.number ?? `${OBJECT_NAMES[obj.kind]} (not placed yet)`;
+  const name = obj.number ? `${OBJECT_NAMES[obj.kind]} ${obj.number}` : `${OBJECT_NAMES[obj.kind]} (not placed yet)`;
   const widthNum = width.trim() === "" ? null : Number(width);
   const widthBad = widthNum !== null && !(widthNum >= 1 && widthNum <= 20);
   const detailsChanged = caption !== obj.caption

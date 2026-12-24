@@ -1,6 +1,6 @@
 # Chisel — Design Spec
 
-**Status:** Living design document. Released: 0.5.0 (2026-10-03), which includes the hardening, menu-aware
+**Status:** Living design document. Prepared: 0.6.0 (research mode is a preview: no research export screen yet). Released: 0.5.0 (2026-10-03), which includes the hardening, menu-aware
 AI, context-budget, story-time and logo work formerly listed for 0.4.0 (tagged, never published) plus the
 rename to Chisel; see CHANGELOG.md. See section 14 for what is done and
 what is planned next.
@@ -685,7 +685,8 @@ them. The desktop launch screen and the terminal new-project prompt offer the ch
   note is parked.
 - **Zotero sources** (`core/zotero/`). Read-only and pull only. Backends: the Zotero web API (key in the keyring), the
   local API on this computer, a Better BibTeX auto-export file, and the source notes already in the project as a last
-  fallback; one failing backend falls through to the next. Sync runs only on a click, optionally over ticked collections
+  fallback; they are tried in that order and one failing backend falls through to the next. The web and local APIs write
+  the same item differently (dates, name particles, labels), so a sync compares the meaning and keeps the stored record. Sync runs only on a click, optionally over ticked collections
   (remembered in `project.toml`), and first shows a plan of new, changed, missing and key-mismatch rows; the author ticks
   rows to apply, and apply refuses a file changed since the preview. Chisel never writes to Zotero; a source removed from
   Zotero is kept and marked `missing`; citation keys are case-sensitive and a sync never renames one silently.

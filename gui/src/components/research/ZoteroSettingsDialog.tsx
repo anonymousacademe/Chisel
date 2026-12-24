@@ -81,7 +81,8 @@ export function ZoteroSettingsDialog({ onClose, notify }: { onClose: () => void;
         <section className="lw-settings__section">
           <h3>Zotero on the web</h3>
           <p className="lw-dialog__message">
-            Used when Zotero on this computer is not available. The key identifies your account, so the user id can stay blank.
+            When a key is saved, Chisel reads zotero.org first and uses Zotero on this computer only if that fails. Changes you make in
+            Zotero show up here after Zotero has synced them. The key identifies your account, so the user id can stay blank.
             {" "}{keySet ? "A key is saved." : "No key saved."}
           </p>
           <div className="lw-row lw-gap-8">

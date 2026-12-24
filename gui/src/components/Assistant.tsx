@@ -23,10 +23,10 @@ export type QuickAction = "brainstorm" | "rewrite" | "continuity" | "voice" | "r
 type Tab = AssistantTab;
 const isMac = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
-const tools: { icon: LucideIcon; title: string; detail: string; action?: QuickAction }[] = [
-  { icon: Lightbulb, title: "Brainstorm", detail: "Plot, character, image", action: "brainstorm" },
+const tools: { icon: LucideIcon; title: string; detail: string; research?: string; action?: QuickAction }[] = [
+  { icon: Lightbulb, title: "Brainstorm", detail: "Plot, character, image", research: "Angles, gaps, next steps", action: "brainstorm" },
   { icon: WandSparkles, title: "Rewrite", detail: "Tone, clarity, rhythm", action: "rewrite" },
-  { icon: ScanSearch, title: "Continuity", detail: "Facts, timeline, logic", action: "continuity" },
+  { icon: ScanSearch, title: "Continuity", detail: "Facts, timeline, logic", research: "Facts that disagree with your notes", action: "continuity" },
   { icon: MessageSquareQuote, title: "Voices", detail: "Does each character sound like themselves", action: "voice" },
   { icon: BookSearch, title: "Ask my notebook", detail: ASK_NOTEBOOK_HINT, action: "research" },
 ];
@@ -175,7 +175,7 @@ export function Assistant(props: {
                       <Icon icon={t.icon} size={13} stroke={1.7} color="var(--lw-accent-text)" />
                       <span className="lw-tool__title">{t.title}</span>
                     </span>
-                    <span className="lw-tool__detail">{t.detail}</span>
+                    <span className="lw-tool__detail">{props.story === false && t.research ? t.research : t.detail}</span>
                   </button>
                 ))}
               </div>

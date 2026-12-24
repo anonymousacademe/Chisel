@@ -449,6 +449,10 @@ def _scene_text(project, path: Path, opts: ExportOptions, book: Book,
     return title, text
 
 
+RESEARCH_NOTICE = ("Research export is not finished: citations come out as plain keys (@smith2024), and figures, tables and "
+                   "equations as their labels, not the objects. Use this file to proofread, not to submit.")
+
+
 def assemble(project, options: ExportOptions | None = None) -> Book:
     opts = options or ExportOptions()
     info = project.author_info()
@@ -459,6 +463,8 @@ def assemble(project, options: ExportOptions | None = None) -> Book:
                 contact=info["contact"], language=info["language"], unit=project.unit)
     unit_word = project.unit.capitalize()
     script = project.mode == "script"
+    if project.mode == "research":      # until a screen calls export/research.py: never lose a figure silently
+        book.warnings.append(Notice("research", "", RESEARCH_NOTICE))
 
     groups: list[tuple[Part, list[Path]]] = []
     top = project.part_scenes(None)

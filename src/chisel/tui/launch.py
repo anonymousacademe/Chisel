@@ -54,7 +54,7 @@ class NewProjectPrompt(ModalScreen[tuple[str, Path, str] | None]):
         yield Input(placeholder="Title, e.g. The Salt Road", id="title-input")
         yield Input(placeholder="Folder", id="path-input")
         yield Select([("Story: scenes, characters, places", "story"),
-                      ("Research: sections, sources, citations", "research"),
+                      ("Research (preview): sections, sources, citations", "research"),
                       ("Script: Fountain scenes, characters, places", "script")],
                      value="story", allow_blank=False, id="mode-select")
 

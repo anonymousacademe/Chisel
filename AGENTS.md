@@ -631,6 +631,8 @@ CI (`.github/workflows/ci.yml`): pytest on ubuntu / windows / macos x Python 3.1
 
 ## Current state
 
+Prepared, not yet tagged: 0.6.0 (CHANGELOG.md; research mode ships as a preview, `RESEARCH_NOTICE` in
+`core/export/manuscript.py` says what export leaves out: remove it when a screen calls `export/research.py`).
 Released: 0.5.0 (2026-10-03; CHANGELOG.md has the user-facing list). It includes everything formerly listed for
 0.4.0 (tagged, never published) plus the rename to Chisel (commands, package, folders): hardening of file
 handling and names, the rename of the app to Chisel in user-facing text, menu-aware AI (the "About:" chip), pictures linked to any

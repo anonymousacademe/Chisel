@@ -366,3 +366,58 @@ def test_combined_summary_reads_as_sentence(project):
     path.write_text(old.to_markdown(), encoding="utf-8", newline="\n")
     s = plan_sync(project, result([it])).rows[0].summary
     assert "updated" not in s and "reformatted to the readable layout" in s
+
+
+WEB_CSL = {"id": "14840/A1", "type": "book", "title": "T", "shortTitle": "T", "title-short": "T",
+           "author": [{"family": "del Rio Chanona", "given": "A."}, {"family": "OWASP", "given": ""},
+                      {"family": "Eric", "given": "M. , Stanford University"}],
+           "issued": {"date-parts": [[2024, 7]]}, "note": "Publication Title: AI 1(1)\nstatus: web"}
+LOCAL_CSL = {"id": "smith2024", "type": "book", "title": "T", "title-short": "T",
+             "author": [{"family": "Rio Chanona", "given": "A.", "non-dropping-particle": "del"},
+                        {"literal": "OWASP"},
+                        {"family": "Eric", "given": "M.", "suffix": "Stanford University"}],
+             "issued": {"date-parts": [["2024", 7]]}, "note": "container-title: AI 1(1)\nstatus: web"}
+
+
+@pytest.mark.parametrize("first, second", [(WEB_CSL, LOCAL_CSL), (LOCAL_CSL, WEB_CSL)])
+def test_switching_backend_is_not_a_change(project, first, second):
+    sync_all(project, result([ZItem("A1", None, first, "smith2024")], backend="local"))
+    assert plan_sync(project, result([ZItem("A1", None, second, "smith2024")], backend="local")).rows == []
+
+
+def test_new_note_after_switching_backend_keeps_the_stored_details(project):
+    sync_all(project, result([ZItem("A1", 5, WEB_CSL, "smith2024")]))
+    path = project.root / "entities/sources/smith2024.md"
+    path.write_text(path.read_text(encoding="utf-8") + "\nmy words\n", encoding="utf-8", newline="\n")
+    before = ent.load_entity(path)
+    plan, _ = sync_all(project, result([ZItem("A1", 9, LOCAL_CSL, "smith2024", notes=["<p>added</p>"])],
+                                       backend="local"))
+    assert plan.rows[0].summary == "T: notes and highlights changed"
+    after = ent.load_entity(path)
+    assert after.extra == before.extra
+    assert "added" in after.body and after.body.rstrip().endswith("my words")
+
+
+def test_month_and_access_day_differences_between_backends_are_not_a_change(project):
+    web = dict(WEB_CSL, issued={"date-parts": [["2024"]]}, accessed={"date-parts": [[2026, 10, 21]]})
+    local = dict(LOCAL_CSL, accessed={"date-parts": [["2026", 10, 20]]})
+    sync_all(project, result([ZItem("A1", 5, web, "smith2024")]))
+    assert plan_sync(project, result([ZItem("A1", 9, local, "smith2024")], backend="local")).rows == []
+
+
+@pytest.mark.parametrize("edit", [
+    {"issued": {"date-parts": [["2025"]]}}, {"title": "T2"}, {"issued": {"date-parts": [["2025", 7]]}}, {"note": "container-title: AI 1(1)\nstatus: read"},
+    {"author": [{"family": "A.", "given": "Rio Chanona", "non-dropping-particle": "del"}] + LOCAL_CSL["author"][1:]},
+    {"DOI": "10.1/x"}])
+def test_real_edit_after_switching_backend_is_still_a_change(project, edit):
+    sync_all(project, result([ZItem("A1", 5, WEB_CSL, "smith2024")]))
+    plan = plan_sync(project, result([ZItem("A1", 9, dict(LOCAL_CSL, **edit), "smith2024")], backend="local"))
+    assert [r.action for r in plan.rows] == ["changed"]
+
+
+def test_name_particle_from_the_local_api_is_kept(project):
+    from chisel.core.paper.citefmt import _names
+    sync_all(project, result([ZItem("A1", None, LOCAL_CSL, "smith2024")], backend="local"))
+    note = ent.load_entity(project.root / "entities/sources/smith2024.md")
+    assert note.extra["authors"][0] == "del Rio Chanona, A."
+    assert _names(LOCAL_CSL)[0] == "del Rio Chanona"

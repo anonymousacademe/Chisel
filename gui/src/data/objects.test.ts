@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  addCol, addRow, blankGrid, figureFileProblem, gridHints, parseTsv, pasteGrid, placeObject, placementEdit, placementText, removeCol, removeRow, setAlign, withCell,
+  addCol, addRow, blankGrid, figureFileProblem, gridHints, parseTsv, pasteGrid, placeObject, placementEdit, placementOrder, placementText, removeCol, removeRow, setAlign, withCell,
   type PlaceTarget,
 } from "./objects";
 import { isActionable, isOpenable } from "./tree";
@@ -50,6 +50,16 @@ describe("placementEdit: the placement sits on its own line", () => {
       if (i > 0) expect(lines[i - 1].trim()).toBe("");
       if (i < lines.length - 1) expect(lines[i + 1].trim()).toBe("");
     }
+  });
+});
+
+describe("placementOrder", () => {
+  it("changes when a placement is added, removed or moved, not when prose or references change", () => {
+    const a = "One.\n\n![[fig:a]]\n\nTwo [[fig:b]].\n\n![[tbl:t]]\n";
+    expect(placementOrder(a)).toBe("![[fig:a]]\n![[tbl:t]]");
+    expect(placementOrder(a.replace("Two [[fig:b]].", "Changed."))).toBe(placementOrder(a));
+    expect(placementOrder("![[tbl:t]]\n\n![[fig:a]]")).not.toBe(placementOrder(a));
+    expect(placementOrder("No objects.")).toBe("");
   });
 });
 
