@@ -21,6 +21,7 @@ import logging
 import re
 import threading
 import time
+import zlib
 
 from ..ai.budget import BudgetError  # noqa: F401  (a USER_ERRORS member; listed for readers)
 from ..ai.client import resolve_model
@@ -115,8 +116,15 @@ class _FigureRuns:
             del self._jobs[k]
 
 
+def _version(mtime_ns: int, data: bytes) -> str:
+    return f"{mtime_ns}-{zlib.crc32(data):08x}"
+
+
 def _mtime(path) -> str:
-    return str(path.stat().st_mtime_ns)
+    """The version of a note, opaque to the client. The time alone is not enough: two writes inside one tick of
+    the file system clock (Windows) share it, and the second would overwrite the first without a conflict."""
+    mtime_ns = path.stat().st_mtime_ns       # before the read: a write in between then shows as a change
+    return _version(mtime_ns, path.read_bytes())
 
 
 def _key(obj) -> str:
@@ -159,10 +167,12 @@ def _find_object(project, ident: str, kind: str | None = None):
 def _read_note(project, obj) -> tuple[str, str, str]:
     """(front matter block verbatim, body, mtime) of an object's note."""
     path = project.root / obj.path
-    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    mtime_ns = path.stat().st_mtime_ns
+    data = path.read_bytes()
+    text = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     m = objects._BLOCK_RE.match(text)
     head = text[:m.end()] if m else ""
-    return head, text[len(head):], _mtime(path)
+    return head, text[len(head):], _version(mtime_ns, data)
 
 
 def _table_span(lines: list[str]) -> tuple[int, int] | None:
