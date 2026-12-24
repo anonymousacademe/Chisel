@@ -37,7 +37,7 @@ from pathlib import Path
 
 from . import entities as ent
 from . import fsutil, recents
-from .paper.citefmt import csl_year
+from .paper.citefmt import csl_year, family_name
 from .paper.types import ZItem
 from .zotero.base import FetchResult, Scope
 from .zotero.html2md import _escape as _escape_md
@@ -188,13 +188,60 @@ def _authors(csl: dict) -> list[str]:
     for a in csl.get("author") or []:
         if not isinstance(a, dict):
             continue
-        fam, giv = str(a.get("family") or "").strip(), str(a.get("given") or "").strip()
+        fam, giv = family_name(a), str(a.get("given") or "").strip()
         lit = str(a.get("literal") or a.get("name") or "").strip()
         if fam and giv:
             names.append(f"{fam}, {giv}")
         elif fam or lit:
             names.append(fam or lit)
     return names
+
+
+def _canonical_csl(csl: dict) -> dict:
+    """*csl* in a form that is equal for the Zotero web API and the local API when the item is the same. Seen on
+    a real library (Zotero 10): the local API sends the year of a date as text, the citation key as ``id``, no
+    ``shortTitle``, a corporate author as ``literal``, a name's particle and suffix on their own, and other
+    labels ("container-title: X" for "Publication Title: X") on the lines of ``note``. ``accessed`` is left out: the two differ by a day around
+    midnight (time zones). Only for comparing."""
+    def words(author: dict, *keys: str) -> str:
+        return " ".join(" ".join(str(author.get(k) or "") for k in keys).replace(",", " ").split())
+
+    out: dict = {}
+    for k, v in csl.items():
+        if k in ("id", "shortTitle", "accessed") or v in (None, "", [], {}):
+            continue
+        if isinstance(v, dict) and isinstance(v.get("date-parts"), list):
+            v = dict(v, **{"date-parts": [[str(n) for n in d] if isinstance(d, list) else d
+                                          for d in v["date-parts"]]})
+        elif isinstance(v, list) and all(isinstance(a, dict) for a in v):   # author, editor, ...
+            v = [(words(a, "dropping-particle", "non-dropping-particle", "family", "literal", "name"),
+                  words(a, "given", "suffix")) for a in v]
+        elif k == "note":
+            v = [re.sub(r"^[A-Za-z][\w -]*:\s+", "", line).strip() for line in str(v).splitlines()]
+        out[k] = v
+    return out
+
+
+def _same_csl(a: dict, b: dict) -> bool:
+    """Whether two CSL records describe the same item. A year on its own equals the same year with a month: the
+    web API drops the month of a date typed as "07/2026"."""
+    a, b = _canonical_csl(a), _canonical_csl(b)
+    dates = [d.get("issued", {}).get("date-parts") if isinstance(d.get("issued"), dict) else None for d in (a, b)]
+    if all(isinstance(d, list) and len(d) == 1 and isinstance(d[0], list) and d[0] for d in dates) \
+            and min(len(d[0]) for d in dates) == 1 and dates[0][0][0] == dates[1][0][0]:
+        a.pop("issued")
+        b.pop("issued")
+    return a == b
+
+
+def _keep_stored_csl(item: ZItem, e: ent.Entity) -> ZItem:
+    """*item* with the note's own CSL when the two differ only in how the backend writes them, so switching
+    between Zotero on the web and on this computer neither lists nor rewrites every source."""
+    stored = e.extra.get("csl")
+    if isinstance(stored, dict) and isinstance(item.csl, dict) and stored != item.csl \
+            and _same_csl(stored, item.csl):
+        return replace(item, csl=stored)
+    return item
 
 
 def _year(csl: dict) -> int | None:
@@ -442,6 +489,7 @@ def plan_sync(project, result: FetchResult, *, scope: Scope | None = None, state
                         f"Zotero now has the key {item.citation_key}, the note has {stored}; "
                         "the key is not changed by a sync", _digest_bytes(e.path), item)
             continue
+        item = _keep_stored_csl(item, e)
         try:
             note = item_to_note(item, e)
         except ValueError as exc:

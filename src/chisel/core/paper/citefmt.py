@@ -19,12 +19,19 @@ class CiteSource:
     title: str = ""
 
 
+def family_name(author: dict) -> str:
+    """The family name with its non-dropping particle ("del Rio Chanona"): the Zotero web API keeps the two
+    together in ``family``, the local API sends the particle on its own."""
+    parts = (str(author.get(k) or "").strip() for k in ("non-dropping-particle", "family"))
+    return " ".join(p for p in parts if p) if author.get("family") else ""
+
+
 def _names(csl: dict) -> list[str]:
     out = []
     for a in csl.get("author") or []:
         if not isinstance(a, dict):
             continue
-        name = str(a.get("family") or a.get("literal") or a.get("name") or "").strip()
+        name = str(family_name(a) or a.get("literal") or a.get("name") or "").strip()
         if name:
             out.append(name)
     return out

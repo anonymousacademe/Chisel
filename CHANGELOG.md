@@ -41,6 +41,8 @@ citations or include figures, tables and equations.
 ### Fixed
 - **A new figure, table or equation gets its number at once.** It showed "?" until you typed something else; removing or moving
   one now renumbers the rest after the save too.
+- **Switching between Zotero on the web and on this computer** no longer lists every source as changed, and names such as
+  "del Rio Chanona" keep their first part. Zotero settings now says which of the two is read first.
 - **Two saves of a table at almost the same moment** can no longer overwrite each other without a conflict message.
 - Exporting a research project now says that citations, figures, tables and equations are not formatted yet; before, a figure
   was left out without a word.
