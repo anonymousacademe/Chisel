@@ -5,6 +5,11 @@ All notable changes to Chisel are listed here, newest first. The format follows
 
 ## Unreleased
 
+## 0.6.0 - 2026-12-24
+
+Research mode is a **preview** in this release: writing, sources, citations and checks work, but export does not yet format
+citations or include figures, tables and equations.
+
 ### Added
 - Proposed notes now come with a quote for each fact, checked against the scene, and focus on stable details (ages, looks, numbers, possessions, places). A fact whose quote
   is not in your scene is left out and listed in plain words; when a note's canon is long, the proposer sees its newest lines (and the report says so).
@@ -34,6 +39,15 @@ All notable changes to Chisel are listed here, newest first. The format follows
   Drafting, chat and local models are never affected, and the "What was sent" report says when it was used.
 
 ### Fixed
+- **A new figure, table or equation gets its number at once.** It showed "?" until you typed something else; removing or moving
+  one now renumbers the rest after the save too.
+- **Two saves of a table at almost the same moment** can no longer overwrite each other without a conflict message.
+- Exporting a research project now says that citations, figures, tables and equations are not formatted yet; before, a figure
+  was left out without a word.
+- The icon of the open item in the binder is visible again; one-line fields in dialogs have their full height; the citation list,
+  links in dialogs and the title of a table or figure card are readable; the assistant's cards no longer mention plot and
+  character in a research project.
+- Updated DOMPurify and KaTeX (security advisories).
 - **Clicking in the manuscript puts the cursor where you click.** The extra space above the title rule and above
   headings (and scene headings in scripts) was margin, which the editor cannot measure, so everything below the
   title drifted and a click on the second row of a wrapped line landed on the line below. Right-click had the

@@ -15,6 +15,9 @@ export function splitObjectId(id: string): { kind: ObjectKind; label: string } |
 }
 /** The placement line: alone on its line, it puts the object in the section. */
 export const placementText = (id: string) => `![[${id}]]`;
+/** The placements of a text in order, as one string. Numbers come from the saved files, so when this changes with a
+ *  save (inserted, removed, moved) every number shown may be stale. Pure. */
+export const placementOrder = (text: string) => (text.match(/!\[\[(?:fig|tbl|eq):[^\]\n]+\]\]/g) ?? []).join("\n");
 /** The reference as written in prose. */
 export const referenceText = (id: string) => `[[${id}]]`;
 

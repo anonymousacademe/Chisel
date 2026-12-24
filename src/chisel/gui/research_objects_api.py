@@ -251,7 +251,7 @@ class ResearchObjectsMixin:
     @bridge
     def object_render(self, ids: list, images: bool = True) -> dict:
         """Batch for the editor widgets. One entry per id (same order): kind, number, caption, status, ``mtime``
-        (ns, as a string) and, by kind, ``imageUrl`` (figure; omitted with ``images=False``, fetch one with
+        (the version of the file, opaque) and, by kind, ``imageUrl`` (figure; omitted with ``images=False``, fetch one with
         ``object_image``) and ``pixels`` ([w, h] from the header, null if unreadable), ``cells`` / ``align`` (table), ``latex`` (equation). A bad id gets an
         ``error`` entry; it never fails the batch."""
         if not isinstance(ids, (list, tuple)):

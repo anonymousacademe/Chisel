@@ -1,6 +1,6 @@
 # Chisel — Design Spec
 
-**Status:** Living design document. Released: 0.5.0 (2026-10-03), which includes the hardening, menu-aware
+**Status:** Living design document. Prepared: 0.6.0 (research mode is a preview: no research export screen yet). Released: 0.5.0 (2026-10-03), which includes the hardening, menu-aware
 AI, context-budget, story-time and logo work formerly listed for 0.4.0 (tagged, never published) plus the
 rename to Chisel; see CHANGELOG.md. See section 14 for what is done and
 what is planned next.

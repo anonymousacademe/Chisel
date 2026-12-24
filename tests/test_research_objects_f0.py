@@ -1,6 +1,8 @@
 """Wave F0: create_table / create_equation / update_object / trash_object / object_references /
 object_suggest_label, the Figures / Tables / Equations binder groups and the placement / objref spans."""
 
+import re
+
 import pytest
 
 from chisel.core import objects
@@ -412,7 +414,7 @@ def test_object_render_images_false_mtime_and_pixels(rp):
     r = api.object_render(["fig:p", "fig:j", "fig:g", "eq:e"], images=False)["objects"]
     assert all("imageUrl" not in e for e in r)
     assert r[0]["pixels"] == [3, 2] and r[1]["pixels"] == [7, 5] and r[2]["pixels"] is None
-    assert all(isinstance(e["mtime"], str) and e["mtime"].isdigit() for e in r)
+    assert all(re.fullmatch(r"\d+-[0-9a-f]{8}", e["mtime"]) for e in r)
     assert api.object_render(["fig:p"])["objects"][0]["imageUrl"].startswith("data:image/png")
     assert objects.image_size(b"\xff\xd8\xff garbage") is None and objects.image_size(b"") is None
 

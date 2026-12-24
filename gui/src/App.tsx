@@ -40,7 +40,7 @@ import type { Dialog } from "./data/dialog";
 import { firstScene, sentence } from "./data/appLogic";
 import { importedLine } from "./data/script";
 import { contextActions, type MenuAction } from "./data/editorMenu";
-import { placeObject } from "./data/objects";
+import { placementOrder, placeObject } from "./data/objects";
 import { citationCard } from "./data/research";
 import { unitWords, otherUnit } from "./data/unitWords";
 import { UnitContext } from "./data/unitContext";
@@ -142,15 +142,21 @@ export default function App() {
   const aiReady = useAiStatus();
   const { aiRun, aiBusy, requireAi, aiCall, stopAi, failedReply } = useAiJob({ notify, refresh, editorRef, openSettings, aiReady });
 
+  const placedRef = useRef("");   // the open document and its figure / table / equation placements at the last save
   // The autosave state machine for whichever document is open.
   const saver: SaveController = useMemo(() => new SaveController({
     save: (id, text, mtime, force) => api.saveDocument(id, text, mtime, force),
     onState: setSaveState,
-    onSaved: (r) => {
+    onSaved: (r, text) => {
       if (r.words !== undefined) setWords(r.words);
       if (r.snapshotAt !== undefined) setSnapshotAt(r.snapshotAt);
       void refresh();
       refreshSync();
+      const placed = `${saver.documentId}\n${placementOrder(text)}`;
+      if (placed !== placedRef.current) {   // numbers are computed from the saved files: refetch what is shown
+        placedRef.current = placed;
+        setSpansVersion((v) => v + 1); setObjectsVersion((v) => v + 1);
+      }
       const id = saver.documentId; // the retrieved-context list follows what was just saved
       if (id?.startsWith("manuscript/")) {
         setSaveTick((n) => n + 1);
@@ -168,6 +174,7 @@ export default function App() {
     const r = await api.readDocument(id);
     if (!r.ok) { notify(r.error, "error"); return; }
     saver.open(r.id, r.text, r.mtime);
+    placedRef.current = `${r.id}\n${placementOrder(r.text)}`;
     setDoc(r);
     setIssues([]); setIssuesSent(null);
     setMentions(r.mentions);

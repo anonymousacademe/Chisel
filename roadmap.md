@@ -18,6 +18,13 @@ figures, tables and equations with binder groups, insert dialogs, an object card
 Not yet seen in a running window by anyone who wrote it. The look and feel of the citation text, the source notes, the
 dialogs and the figure widgets is unverified.
 
+## Update, 2026-12-24
+
+The checklist was run against the real UI in a headless browser (fake AI, sample sources) and the problems found were fixed; see
+the 0.6.0 entry in CHANGELOG.md. **Still needs a person:** a real Zotero sync, the script-figure Trust button, a guideline PDF,
+pasting from Excel, typing feel with many figures, and the native Windows window. Research mode ships in 0.6.0 as a preview: the
+ordinary export prints citation keys and object labels (it now says so), so item 4 below is the next piece to build.
+
 ## 1. Do next (in order)
 
 1. **Your hands-on test (about 35 minutes).** Work through `docs/dev/research-mode-test-checklist.md` and tell us what is

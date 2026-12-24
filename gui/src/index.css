@@ -160,8 +160,7 @@ button:disabled { cursor: default; opacity: 0.4; }
 .lw-binder__item.is-muted, .lw-binder__item.is-muted .lw-binder__icon { color: var(--lw-text-faint); }
 .lw-binder__item.is-active { background: var(--lw-accent-soft); }
 .lw-binder__item.is-active .lw-binder__title { color: var(--lw-text-strong); font-weight: 600; }
-.lw-binder__item.is-active .lw-binder__icon, .lw-binder__item.is-active .lw-binder__add { flex: none; font-size: 11px; line-height: 16px; padding: 0 6px; border: 1px solid var(--lw-border); border-radius: 4px; background: transparent; color: var(--lw-accent-text); cursor: pointer; }
-.lw-binder__add:hover { border-color: var(--lw-accent); background: var(--lw-accent-soft); }
+.lw-binder__item.is-active .lw-binder__icon { color: var(--lw-accent-text); }
 .lw-binder__meta { color: var(--lw-accent-text); }
 
 .lw-collections { flex: none; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -358,7 +357,7 @@ button.lw-status__item:hover { color: var(--lw-text); }
 .lw-launch__recent:hover:not(:disabled) { border-color: var(--lw-accent); }
 .lw-launch__recent-title { font-size: 12px; font-weight: 600; color: var(--lw-text-strong); }
 .lw-launch__input {
-  flex: 1; height: 34px; padding: 0 10px; border-radius: var(--lw-radius-sm); user-select: text;
+  flex: 1; height: 34px; min-height: 34px; padding: 0 10px; border-radius: var(--lw-radius-sm); user-select: text;
   background: var(--lw-bg-raised); border: 1px solid var(--lw-border-strong); font-size: 12px; color: var(--lw-text);
 }
 .lw-launch__error { font-size: 11px; line-height: 1.4; color: var(--lw-traffic-close); user-select: text; }
@@ -405,6 +404,7 @@ button.lw-status__item:hover { color: var(--lw-text); }
   background: var(--lw-bg-panel); border: 1px solid var(--lw-border-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
 }
 .lw-dialog__title { font-size: 14px; font-weight: 700; color: var(--lw-text-strong); }
+.lw-dialog a { color: var(--lw-accent-text); }
 .lw-dialog__label { display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--lw-text-muted); }
 .lw-dialog__message { font-size: 12px; line-height: 1.5; color: var(--lw-text); user-select: text; }
 .lw-dialog__buttons { display: flex; justify-content: flex-end; gap: 8px; }

@@ -504,7 +504,7 @@ describe("ObjectDialog", () => {
       await open("eq:monod", { onClose: closed, onChanged: changed });
       await until(() => q('[aria-label="Where it is used"]')!.textContent!.includes("Placed in 2"));
       await click(btn("Delete…"));
-      const dlg = q('[aria-label="Delete Equation (1)"]')!;
+      const dlg = q('[aria-label="Delete Equation 1"]')!;
       expect(dlg.textContent).toContain("goes to the Trash");
       expect(dlg.textContent).toContain("2 sections place it");
       expect(trash).not.toHaveBeenCalled();

@@ -9,7 +9,7 @@ import { Logo } from "./Logo";
 
 const MODES: { id: ProjectMode; label: string; hint: string }[] = [
   { id: "story", label: "Story", hint: "A novel or stories: scenes, characters and places." },
-  { id: "research", label: "Research", hint: "A paper, proposal or thesis: sections, sources and citations." },
+  { id: "research", label: "Research (preview)", hint: "A paper, proposal or thesis: sections, sources and citations. Export with formatted citations and figures is not ready yet." },
   { id: "script", label: "Script", hint: "A screenplay, TV, stage or audio script: Fountain scenes, characters and places." },
 ];
 
